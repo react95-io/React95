@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import styled from 'styled-components';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 
 type TableRowProps = {
   children?: React.ReactNode;

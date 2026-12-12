@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 
 import { Button } from '../Button/Button';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 import { clamp, getSize } from '../common/utils';
 import { TextInput } from '../TextInput/TextInput';
 import { CommonStyledProps } from '../types';

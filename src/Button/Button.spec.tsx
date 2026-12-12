@@ -2,7 +2,7 @@ import { fireEvent, render } from '@testing-library/react';
 import React from 'react';
 
 import { renderWithTheme, theme } from '../../test/utils';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 
 import { Button } from './Button';
 

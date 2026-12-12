@@ -6,7 +6,7 @@ import React, {
   useState
 } from 'react';
 
-import { KEYBOARD_KEY_CODES } from '../common/constants';
+import { KEYBOARD_KEY_CODES } from '../common/utils';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
 import { clamp } from '../common/utils';
 
