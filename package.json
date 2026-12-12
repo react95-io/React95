@@ -25,11 +25,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css-declaration.mjs",
     "lint": "oxlint src",
     "format": "oxfmt src",
     "typescript": "tsc --noEmit",
-    "check:migration": "node scripts/check-migration.mjs"
+    "check:migration": "node scripts/check-migration.mjs",
+    "check:package": "node scripts/check-package.mjs"
   },
   "peerDependencies": {
     "react": ">= 16.8.0",

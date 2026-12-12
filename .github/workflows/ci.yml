@@ -28,12 +28,8 @@ jobs:
       - name: Build library
         run: npm run build
 
-      - name: Verify CSS output
-        run: |
-          if [ ! -f dist/index.css ]; then
-            echo "Error: dist/index.css not found"
-            exit 1
-          fi
+      - name: Verify package artifacts
+        run: npm run check:package
 
       - name: Check migration status
         run: npm run check:migration
