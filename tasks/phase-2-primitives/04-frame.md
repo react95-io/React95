@@ -1,6 +1,6 @@
 # Task 04: Frame
 
-> Status: Complete | Deps: 03 | Source: `src/Frame/Frame.tsx` (68 lines)
+> Status: Reopened -- source converted, parity unverified (R95-10) | Deps: 03 | Source: `src/Frame/Frame.tsx` (68 lines)
 
 ## Motivation
 

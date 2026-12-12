@@ -1,6 +1,6 @@
 # Task 03: Style Engine
 
-> Status: Complete | Deps: 01, 02 | Source: `src/common/index.ts` (285 lines of styled-components mixins)
+> Status: Reopened -- helpers return empty strings (R95-4) | Deps: 01, 02 | Source: `src/common/index.ts` (285 lines of styled-components mixins)
 
 ## Motivation
 

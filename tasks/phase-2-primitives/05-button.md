@@ -1,6 +1,6 @@
 # Task 05: Button
 
-> Status: Complete | Deps: 04 | Source: `src/Button/Button.tsx` (220 lines)
+> Status: Reopened -- source converted, parity unverified (R95-10) | Deps: 04 | Source: `src/Button/Button.tsx` (220 lines)
 
 ## Motivation
 
