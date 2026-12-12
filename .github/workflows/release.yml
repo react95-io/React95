@@ -13,6 +13,10 @@ jobs:
   release-library:
     runs-on: ubuntu-latest
     if: github.repository == 'yethranayeh/react95-tailwind'
+    env:
+      # `secrets` is not allowed in `if` conditions; expose the check as an env
+      # variable and test that instead.
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
       - name: Git Checkout
         uses: actions/checkout@v4
@@ -30,7 +34,7 @@ jobs:
         run: npm run build
 
       - name: Deploy library
-        if: ${{ secrets.NPM_TOKEN != '' }}
+        if: env.HAS_NPM_TOKEN == 'true'
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
