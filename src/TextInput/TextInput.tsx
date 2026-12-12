@@ -5,7 +5,7 @@ import {
   createFlatBoxStyles,
   createScrollbars
 } from '../common';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 import { noOp } from '../common/utils';
 import { StyledScrollView } from '../ScrollView/ScrollView';
 import { CommonStyledProps, CommonThemeProps } from '../types';

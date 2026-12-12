@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 
 import styled from 'styled-components';
 import { createDisabledTextStyles } from '../common';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 import { CommonStyledProps, Sizes } from '../types';
 
 type MenuListItemProps = {

@@ -7,7 +7,7 @@ import {
   createScrollbars,
   shadow as commonShadow
 } from '../common';
-import { blockSizes } from '../common/system';
+import { blockSizes } from '../common/utils';
 import { StyledScrollView } from '../ScrollView/ScrollView';
 import { CommonThemeProps } from '../types';
 
