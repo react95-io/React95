@@ -30,7 +30,8 @@
     "format": "oxfmt src",
     "typescript": "tsc --noEmit",
     "check:migration": "node scripts/check-migration.mjs",
-    "check:package": "node scripts/check-package.mjs"
+    "check:package": "node scripts/check-package.mjs",
+    "check:consumer": "node scripts/check-consumer.mjs"
   },
   "peerDependencies": {
     "react": ">= 19.0.0",

@@ -31,5 +31,8 @@ jobs:
       - name: Verify package artifacts
         run: npm run check:package
 
+      - name: Consumer smoke test
+        run: npm run check:consumer
+
       - name: Check migration status
         run: npm run check:migration
