@@ -33,6 +33,17 @@
   `Stories (reported separately): 28 files, 26 mention styled-components`,
   `Specs (reported separately): 38 files, 0 mention styled-components`,
   `Compiler scope: in sync (23 src files covered)`.
+- **The package root exports little.** `src/index.ts` exports `styleReset`, the
+  `ThemeProvider` module and `useTheme`, the shared types, and the `Frame` and `Button`
+  families; the other 26 families have source on disk but are not reachable from the
+  package root. R95-26 owns completing the barrel.
+
+### Runtime
+
+- React and React DOM peer floors are `>= 19.0.0`; the dev packages are React/React DOM
+  19.3.1 and `@types/react` 19.3.3, `@types/react-dom` 19.3.0 (R95-2).
+- The historical React 18 / `>= 16.8.0` lines in tasks 01 and 10 are superseded. Their
+  bodies stay untouched.
 
 ### Shared styles
 

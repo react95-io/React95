@@ -12,7 +12,9 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **2 converted, source only:** `Frame` and `Button`. Their Tailwind source exists;
   behaviour and visual parity are unverified.
 - **26 pending.** 37 implementation `.ts`/`.tsx` files still import `styled-components`
-  (stories and specs excluded), and `npm run check:migration` reports `2/28`.
+  (stories and specs excluded), and `npm run check:migration` reports `2/28`. Beyond
+  `Frame` and `Button`, these families have source on disk but are not reachable from
+  the package root; R95-26 owns completing the barrel.
 - **Converted is not verified.** Frame and Button parity and behaviour are tracked in
   R95-10, which needs R95-4 and R95-8.
 - **Shared styles are stubs.** Eight helpers in `src/common/index.ts` return `''`:
@@ -61,6 +63,10 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **`StyledButton`:** exported from `src/Button/Button.tsx` alongside `Button`. Pending
   components compose it (e.g. `WindowHeader`, `ColorInput`, `NumberInput`), so keep it
   exported through the conversion.
+- **Runtime:** React and React DOM peer floors are `>= 19.0.0`; dev packages are
+  React/React DOM 19.3.1, `@types/react` 19.3.3 and `@types/react-dom` 19.3.0 (R95-2).
+  The historical React 18 / `>= 16.8.0` lines in tasks 01 and 10 are superseded; their
+  bodies stay untouched.
 - **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
   inside the `@theme` block to define other variables; use the underlying `--t-*`
   properties instead.
