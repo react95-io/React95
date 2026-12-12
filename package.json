@@ -28,7 +28,8 @@
     "build": "vite build",
     "lint": "oxlint src",
     "format": "oxfmt src",
-    "typescript": "tsc --noEmit"
+    "typescript": "tsc --noEmit",
+    "check:migration": "node scripts/check-migration.mjs"
   },
   "peerDependencies": {
     "react": ">= 16.8.0",

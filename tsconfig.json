@@ -18,6 +18,38 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/index.ts", "src/types.ts", "src/globals.d.ts", "src/common", "src/TailwindTheme"],
-  "exclude": ["test"]
+  "include": ["src"],
+  // The pending entries must match scripts/component-status.json; the migration check fails on drift.
+  "exclude": [
+    "test",
+    "src/**/*.stories.*",
+    "src/**/*.spec.*",
+    "src/legacy",
+    "src/Anchor",
+    "src/AppBar",
+    "src/Avatar",
+    "src/Checkbox",
+    "src/ColorInput",
+    "src/Counter",
+    "src/DatePicker",
+    "src/GroupBox",
+    "src/Handle",
+    "src/Hourglass",
+    "src/MenuList",
+    "src/Monitor",
+    "src/NumberInput",
+    "src/ProgressBar",
+    "src/Radio",
+    "src/ScrollView",
+    "src/Select",
+    "src/Separator",
+    "src/Slider",
+    "src/Table",
+    "src/Tabs",
+    "src/TextInput",
+    "src/Toolbar",
+    "src/Tooltip",
+    "src/TreeView",
+    "src/Window"
+  ]
 }

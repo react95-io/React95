@@ -35,5 +35,5 @@ jobs:
             exit 1
           fi
 
-      - name: Run migration check
-        run: node scripts/check-migration.mjs
+      - name: Check migration status
+        run: npm run check:migration

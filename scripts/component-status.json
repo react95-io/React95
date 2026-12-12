@@ -1,0 +1,6 @@
+{
+  "migrated": ["Button", "Frame"],
+  "pending": ["Anchor", "AppBar", "Avatar", "Checkbox", "ColorInput", "Counter", "DatePicker", "GroupBox", "Handle", "Hourglass", "MenuList", "Monitor", "NumberInput", "ProgressBar", "Radio", "ScrollView", "Select", "Separator", "Slider", "Table", "Tabs", "TextInput", "Toolbar", "Tooltip", "TreeView", "Window"],
+  "shared": ["assets", "common", "TailwindTheme"],
+  "legacy": ["legacy"]
+}
