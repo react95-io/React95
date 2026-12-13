@@ -24,11 +24,17 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Themes:** 60 `[data-theme=...]` selectors in `src/TailwindTheme/tokens.css`, 59
   populated, `monochrome` empty; 60 theme keys in `src/TailwindTheme/tokens.ts`; the
   `Theme` type has `name` plus 30 colour fields. R95-6 owns the repair.
-- **Stories and specs are not runnable.** `src` has 27 `*.stories.tsx` files plus
-  `Select.stories.data.ts` (28 story files, 26 mention `styled-components`) and 38
-  `*.spec.*` files, but there is no test or Storybook dependency and no `test` or
-  `storybook` script. `.storybook/` is the old webpack-era config, and `test/utils.tsx`
-  imports `styled-components` and a removed `src/common/themes` module.
+- **Tests: toolchain plus two ported suites.** `npm test` runs Vitest (jsdom, Testing
+  Library, jest-dom, user-event) in non-watch mode over the suites that `test/suites.ts`
+  marks ported: `src/Frame/Frame.spec.tsx` and `src/Button/Button.spec.tsx`. The other 36
+  of the 38 inherited `*.spec.*` files are listed there as pending, each with the board
+  task that ports it, and are excluded before collection so a broken import cannot abort
+  the run. `test/suite-inventory.spec.ts` fails when the lists and the spec files on disk
+  drift apart; porting a suite means making it pass, moving its entry into `portedSuites`
+  and deleting the pending entry. Storybook stays absent: `src` still holds 28 story files
+  (26 mention `styled-components`), `.storybook/` is the old webpack-era config, and there
+  is no `storybook` script. `test/utils.tsx` now uses the local `ThemeProvider` instead of
+  `styled-components`.
 - **Type check scope:** `npm run typescript` covers 23 production `src` files only;
   pending families, `src/legacy`, stories and specs are outside the program. The build
   emits `dist/index.mjs`, `index.cjs`, `index.css`, `index.d.ts` and 22 `.d.ts` files in
@@ -36,7 +42,6 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 
 ## Next work
 
-- **R95-3** (TODO): run Frame and Button tests in CI and track the pending suites.
 - **R95-4** (TODO): implement the shared Win95 styles and inset surface — this is what
   turns the stub helpers into behaviour.
 - **R95-7** (TODO): choose the interaction layer and prove popup positioning.
@@ -74,6 +79,8 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 ## Commands
 
 ```sh
+npm test
+npm run test:watch
 npm run lint
 npm run typescript
 npm run build
@@ -82,4 +89,4 @@ npm run check:consumer
 npm run check:migration
 ```
 
-There is no test runner and no Storybook yet, so nothing runs the stories or specs.
+`npm test` covers the two ported suites only; the 36 pending suites and every story still run nothing.

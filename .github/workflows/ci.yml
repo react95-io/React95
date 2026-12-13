@@ -31,6 +31,9 @@ jobs:
       - name: Type Check
         run: npm run typescript
 
+      - name: Test
+        run: npm test
+
       - name: Build library
         run: npm run build
 
