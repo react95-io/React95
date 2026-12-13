@@ -38,4 +38,28 @@ describe('<Frame />', () => {
 
     expect(frame).toHaveAttribute('title', 'frame');
   });
+
+  it('should render variant and shadow as classes', () => {
+    const { container, rerender } = render(<Frame />);
+    const frame = container.firstElementChild;
+
+    expect(frame).toHaveClass('border-window');
+
+    rerender(<Frame variant='button' />);
+
+    expect(frame).toHaveClass('border-raised');
+
+    rerender(<Frame variant='field' shadow />);
+
+    expect(frame).toHaveClass('border-field');
+    expect(frame).toHaveClass('bg-canvas');
+    expect(frame).toHaveClass('shadow-tooltip');
+  });
+
+  it('should render a custom element', () => {
+    const { container } = render(<Frame as='section' />);
+    const frame = container.firstElementChild;
+
+    expect(frame?.tagName).toBe('SECTION');
+  });
 });

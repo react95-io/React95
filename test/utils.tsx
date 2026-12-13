@@ -1,13 +1,13 @@
 import { render } from '@testing-library/react';
 import React from 'react';
-import { ThemeProvider } from 'styled-components';
 
-import themes from '../src/common/themes';
+import { ThemeProvider } from '../src/TailwindTheme/ThemeProvider';
+import { themes } from '../src/TailwindTheme/tokens';
 
 export const theme = themes.original;
 
 export const renderWithTheme = (component: React.ReactNode) =>
-  render(<ThemeProvider theme={theme}>{component}</ThemeProvider>);
+  render(<ThemeProvider theme='original'>{component}</ThemeProvider>);
 
 export class Touch {
   #identifier: number;

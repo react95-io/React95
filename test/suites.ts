@@ -6,7 +6,10 @@ export type PendingSuite = {
 };
 
 /** Suites that run today. `vitest.config.ts` includes them before collection. */
-export const portedSuites: string[] = ['src/Frame/Frame.spec.tsx'];
+export const portedSuites: string[] = [
+  'src/Frame/Frame.spec.tsx',
+  'src/Button/Button.spec.tsx'
+];
 
 /**
  * Inherited suites that are not ported yet. They are excluded before
@@ -20,7 +23,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Anchor/Anchor.spec.tsx', owner: 'R95-11' },
   { path: 'src/AppBar/AppBar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Avatar/Avatar.spec.tsx', owner: 'R95-11' },
-  { path: 'src/Button/Button.spec.tsx', owner: 'R95-3' },
   { path: 'src/Checkbox/Checkbox.spec.tsx', owner: 'R95-16' },
   { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },

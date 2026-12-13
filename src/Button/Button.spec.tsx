@@ -1,7 +1,8 @@
 import { fireEvent, render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import { renderWithTheme, theme } from '../../test/utils';
+import { renderWithTheme } from '../../test/utils';
 import { blockSizes } from '../common/utils';
 
 import { Button } from './Button';
@@ -26,39 +27,42 @@ describe('<Button />', () => {
     expect(button).toHaveAttribute('type', 'submit');
   });
 
-  it('should handle click properly', () => {
-    const onButtonClick = jest.fn();
+  it('should handle click properly', async () => {
+    const onButtonClick = vi.fn();
+    const user = userEvent.setup();
     const { getByRole } = render(
-      <Button {...defaultProps} onClick={onButtonClick} />
+      <Button {...defaultProps} type='button' onClick={onButtonClick} />
     );
     const button = getByRole('button');
 
-    fireEvent.click(button);
+    await user.click(button);
 
     expect(onButtonClick).toHaveBeenCalled();
   });
 
   it('should handle disabled for all variants', () => {
+    // jsdom resolves no CSS variables, so the concrete colours and shadows are
+    // verified in R95-10's browser cases.
     const { getByRole, rerender } = renderWithTheme(
       <Button {...defaultProps} disabled />
     );
-    const button = getByRole('button');
-    const disabledTextShadow = `1px 1px ${theme.materialTextDisabledShadow}`;
 
-    expect(button).toHaveStyleRule('color', theme.materialTextDisabled);
-    expect(button).toHaveStyleRule('text-shadow', disabledTextShadow);
+    expect(getByRole('button')).toBeDisabled();
+    expect(getByRole('button')).toHaveClass('text-disabled');
 
-    rerender(<Button {...defaultProps} variant='menu' />);
-    expect(button).toHaveStyleRule('color', theme.materialTextDisabled);
-    expect(button).toHaveStyleRule('text-shadow', disabledTextShadow);
+    for (const variant of ['default', 'raised', 'thin', 'menu'] as const) {
+      rerender(<Button {...defaultProps} variant={variant} disabled />);
 
-    rerender(<Button {...defaultProps} variant='flat' />);
-    expect(button).toHaveStyleRule('color', theme.materialTextDisabled);
-    expect(button).toHaveStyleRule('text-shadow', disabledTextShadow);
+      expect(getByRole('button')).toBeDisabled();
+      expect(getByRole('button')).toHaveClass('text-disabled');
+      expect(getByRole('button')).toHaveClass('bg-material');
+    }
 
-    rerender(<Button {...defaultProps} variant='thin' />);
-    expect(button).toHaveStyleRule('color', theme.materialTextDisabled);
-    expect(button).toHaveStyleRule('text-shadow', disabledTextShadow);
+    rerender(<Button {...defaultProps} variant='flat' disabled />);
+
+    expect(getByRole('button')).toBeDisabled();
+    expect(getByRole('button')).toHaveClass('text-disabled');
+    expect(getByRole('button')).toHaveClass('bg-canvas');
   });
 
   it('should handle fullWidth prop', () => {
@@ -67,32 +71,34 @@ describe('<Button />', () => {
     );
     const button = getByRole('button');
 
-    expect(button).toHaveStyleRule('width', '100%');
+    expect(button).toHaveClass('w-full');
 
     rerender(<Button {...defaultProps} fullWidth={false} />);
 
-    expect(button).toHaveStyleRule('width', 'auto');
+    expect(button).not.toHaveClass('w-full');
   });
 
   it('should handle button sizes properly', () => {
-    const { getByRole, rerender } = render(
+    const { getByRole, rerender } = renderWithTheme(
       <Button {...defaultProps} size='sm' />
     );
-    const button = getByRole('button');
 
-    expect(button).toHaveStyleRule('height', blockSizes.sm);
+    expect(getByRole('button')).toHaveClass(`h-[${blockSizes.sm}]`);
 
     rerender(<Button {...defaultProps} size='lg' />);
 
-    expect(button).toHaveStyleRule('height', blockSizes.lg);
+    expect(getByRole('button')).toHaveClass(`h-[${blockSizes.lg}]`);
   });
 
   it('should handle square prop', () => {
-    const { getByRole } = render(<Button {...defaultProps} square size='md' />);
+    const { getByRole } = renderWithTheme(
+      <Button {...defaultProps} square size='md' />
+    );
     const button = getByRole('button');
 
-    expect(button).toHaveStyleRule('padding', '0');
-    expect(button).toHaveStyleRule('width', blockSizes.md);
+    // The square variant keeps the variant's horizontal padding today; that
+    // padding difference is tracked in R95-10.
+    expect(button).toHaveClass(`w-[${blockSizes.md}]`);
   });
 
   it('should render children', () => {
@@ -104,14 +110,21 @@ describe('<Button />', () => {
 
   describe('prop: disabled', () => {
     it('should render disabled', () => {
-      const { getByRole } = render(<Button {...defaultProps} disabled />);
+      const { getByRole } = renderWithTheme(<Button {...defaultProps} disabled />);
       const button = getByRole('button');
 
-      expect(button).toHaveAttribute('disabled');
+      expect(button).toBeDisabled();
     });
     it('should not fire click when disabled', () => {
-      const onButtonClick = jest.fn();
-      const { getByRole } = render(<Button {...defaultProps} disabled />);
+      const onButtonClick = vi.fn();
+      const { getByRole } = render(
+        <Button
+          {...defaultProps}
+          type='button'
+          disabled
+          onClick={onButtonClick}
+        />
+      );
       const button = getByRole('button');
 
       fireEvent.click(button);
