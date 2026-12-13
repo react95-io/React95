@@ -31,7 +31,9 @@
     "typescript": "tsc --noEmit",
     "check:migration": "node scripts/check-migration.mjs",
     "check:package": "node scripts/check-package.mjs",
-    "check:consumer": "node scripts/check-consumer.mjs"
+    "check:consumer": "node scripts/check-consumer.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "peerDependencies": {
     "react": ">= 19.0.0",
@@ -39,16 +41,22 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0-alpha.14",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.2.1",
+    "jsdom": "^31.2.0",
     "oxfmt": "^0.53.0",
     "oxlint": "^1.68.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.0.0-alpha.14",
     "typescript": "^5.0.0",
-    "vite": "^5.0.0"
+    "vite": "^5.0.0",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
